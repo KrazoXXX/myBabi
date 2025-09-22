@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>1 Year 3 Months – For You ♥</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0b1a;
+      --accent:#ff6b81;
+      --soft:#f7f3ff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Montserrat,system-ui,Arial;background:radial-gradient(circle at 10% 10%, rgba(255,107,129,0.07), transparent 10%), linear-gradient(180deg,#0b0620 0%, #130822 60%); color:var(--soft);}
+
+    /* floating stars */
+    .sky{position:fixed;inset:0;pointer-events:none;z-index:0;}
+    .heart{position:absolute;width:14px;height:14px;background:var(--accent);transform:rotate(45deg);border-radius:3px 3px 0 0;box-shadow:0 6px 20px rgba(255,107,129,0.12);}
+    .heart:before,.heart:after{content:'';position:absolute;width:14px;height:14px;background:var(--accent);border-radius:50%;}
+    .heart:before{top:-7px;left:0}
+    .heart:after{left:7px;top:0}
+
+    /* main frame */
+    .wrap{position:relative;z-index:2;max-width:980px;margin:40px auto;padding:28px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));box-shadow:0 8px 40px rgba(0,0,0,0.6);backdrop-filter: blur(6px);}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{width:84px;height:84px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#ffb199);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:white;box-shadow:0 8px 30px rgba(255,107,129,0.12)}
+    h1{font-family:'Dancing Script',cursive;margin:0;font-size:36px}
+    p.lead{margin:6px 0 0;opacity:0.9}
+
+    .content{display:grid;grid-template-columns:1fr 420px;gap:22px;margin-top:18px}
+
+    /* left: story + typewriter */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px}
+    .typewriter{font-family:'Dancing Script',cursive;font-size:26px;min-height:70px}
+    .timeline{margin-top:14px}
+    .event{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .dot{width:12px;height:12px;background:var(--accent);border-radius:50%;margin-top:6px}
+    .evt-body{opacity:0.95}
+
+    /* right: gallery + controls */
+    .side{display:flex;flex-direction:column;gap:12px}
+    .photo {
+      height: 420px;           /* Increase height for portrait */
+      width: 280px;            /* Set a narrower width */
+      max-width: 100%;
+      border-radius: 12px;
+      background: #09051a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      margin: 0 auto;          /* Center the gallery */
+    }
+    .photo img,
+    .photo video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .controls{display:flex;gap:8px;justify-content:space-between;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;color:var(--soft);cursor:pointer}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;opacity:0.9}
+    .love{font-size:18px}
+
+    /* small screens */
+    @media (max-width:880px){
+      .content{grid-template-columns:1fr;}
+      .photo{height:260px}
+    }
+
+    /* subtle floating animation for hearts */
+    @keyframes floaty{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-120vh) rotate(360deg)}}
+
+    /* confetti canvas sits above */
+    #confetti{position:fixed;left:0;top:0;pointer-events:none;z-index:4}
+
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+  <div class="sky" aria-hidden>
+    <!-- hearts will be injected by JS -->
+  </div>
+
+  <main class="wrap" role="main">
+    <header>
+      <div class="logo">♥</div>
+      <div>
+        <h1>To my love — 1 year & 3 months</h1>
+        <p class="lead">A little site I made so you know how special you are. Open on a big screen for the full magic ✨</p>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="panel">
+        <div class="typewriter" id="typewriter"></div>
+
+        <div class="timeline" id="timeline">
+          <div class="event"><div class="dot"></div><div class="evt-body"><strong>The day we met</strong><div class="muted">Our Eyes looked at each other, our lips throws smile with each other.(I'll never forget this)</div></div></div>
+          <div class="event"><div class="dot"></div><div class="evt-body"><strong>Our first photo together</strong><div class="muted">This was the day you won 3 Dance Competitions in College.</div></div></div>
+          <div class="event"><div class="dot"></div><div class="evt-body"><strong>First ‘I love you’</strong><div class="muted">The moment my heart was fully yours.</div></div></div>
+          <div class="event"><div class="dot"></div><div class="evt-body"><strong>Our silly moment</strong><div class="muted">When we laughed so hard we forgot the world, and say the same thing everytime were chatting and together.</div></div></div>
+          <div class="event"><div class="dot"></div><div class="evt-body"><strong>Our first walk trip</strong><div class="muted">Even if were tired of Schoolworks we still manage meet each other and stayed until Night at Biñan Bayan.</div></div></div>
+          <div class="event"><div class="dot"></div><div class="evt-body"><strong>First fight</strong><div class="muted">The Night we were together was Christmas Eve and i hope to be with you in Christmas again.</div></div></div>
+          <div class="event"><div class="dot"></div><div class="evt-body"><strong>1 year &amp; 3 months</strong><div class="muted">Still growing, still loving, still us.... HANGGANG DULO!.</div></div></div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="open-heart">Open the Surprise ♥</button>
+        </div>
+      </div>
+
+      <aside class="side">
+        <div class="photo" id="photo">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Your picture here (replace in code)" id="mainImg">
+        </div>
+
+        <div class="controls">
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="prev">◀ Prev</button>
+            <button class="btn" id="next">Next ▶</button>
+          </div>
+          <div>
+            <button class="btn" id="musicBtn">Play Music</button>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:12px;">
+          <p style="margin:0">A tiny list of things I love about you:</p>
+          <ul style="margin:8px 0 0 18px;color:var(--soft);opacity:0.95">
+            <li>Your Smile</li>
+            <li>Your Eyes</li>
+            <li>Your kind sould</li>
+            <li>The way you notice small things</li>
+            <li>Your Kiss</li>
+            <li>Your passion for what you love</li>
+            <li>Your patience with me</li>
+            <li>Your hugs</li>
+            <li>How you believe in me</li> 
+            <li>How you make me feel buterflies</li>
+            <li>Just... you</li>
+          </ul>
+        </div>
+
+                <!-- Sorry message start -->
+        <div class="panel" style="background:rgba(255,107,129,0.08);margin-bottom:12px;border:1px solid rgba(255,107,129,0.18);border-radius:10px;">
+          <h3 style="margin:0 0 6px 0;color:var(--accent);font-family:'Dancing Script',cursive;">I'm Sorry</h3>
+          <p style="margin:0;color:var(--soft);opacity:0.95">
+            I’m really sorry if my impulsiveness and overthinking have affected your feelings. I know my actions and thoughts sometimes come out too fast, and I end up making things harder instead of easier for us. Please know it’s never my intention to hurt you, I just care a lot, sometimes i just keep on thinking what you are doing and how your day goes. I’ll work on being calmer and more mindful because you and our relationship mean so much to me.
+
+Sorry talaga...
+          </p>
+        </div>
+        <!-- Sorry message end -->
+         
+      </aside>
+    </section>
+
+    <footer>
+      <div class="love">We are <strong>1 year and 3 months</strong> — and this is only the beginning.</div>
+      <div style="font-size:13px;opacity:0.9">— With all my heart loving you your babi Michael Gabrielle D. Gamboa</div>
+    </footer>
+  </main>
+
+  <audio id="bgm" loop>
+    <!-- Replace 'music.mp3' with your own audio file in the same folder. If you don't want music, remove this element. -->
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // ===== Typewriter
+    const lines = [
+      "Happy 1 year and 3 months, my love.",
+      "Every day with you feels like a small miracle.",
+      "Thank you for being you — patient, kind, and endlessly beautiful.",
+      "Here's to more memories, more laughter, and more us."
+    ];
+    const tw = document.getElementById('typewriter');
+    let iLine=0, iChar=0;
+    function type(){
+      if(iLine>=lines.length){return}
+      tw.textContent = lines[iLine].slice(0,iChar);
+      iChar++;
+      if(iChar>lines[iLine].length){iLine++; iChar=0; setTimeout(type,900)} else setTimeout(type,40);
+    }
+    type();
+
+    // ===== Photo gallery (simple)
+    const images = [
+      'myvideo.mp4',
+      'photo1.jpg',
+      'photo2.jpg',
+      'photo3.jpg',
+      'photo4.jpg',
+      'photo5.jpg',
+      'photo6.jpg',
+      'photo7.jpg',
+      'photo8.jpg',
+      'photo9.jpg',
+      'photo10.jpg',
+      'photo11.jpg',
+      'photo12.jpg',
+      'photo13.jpg',
+      'photo14.jpg',
+      'photo15.jpg',
+      'photo16.jpg',
+      'photo17.jpg',
+      'photo18.jpg',
+    ];
+    let idx = 0;
+    const photoDiv = document.getElementById('photo');
+
+    function showMedia(index) {
+      const src = images[index];
+      photoDiv.innerHTML = ''; // Clear previous media
+
+      if (src.match(/\.(mp4|webm|ogg)$/i)) {
+        // Show video
+        const video = document.createElement('video');
+        video.src = src;
+        video.controls = true;
+        video.autoplay = true;
+        video.style.width = '100%';
+        video.style.height = '100%';
+        video.style.objectFit = 'cover';
+        photoDiv.appendChild(video);
+      } else {
+        // Show image
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = "Gallery media";
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        photoDiv.appendChild(img);
+      }
+    }
+
+    // Initial display
+    showMedia(idx);
+
+    document.getElementById('next').addEventListener('click', () => {
+      idx = (idx + 1) % images.length;
+      showMedia(idx);
+    });
+    document.getElementById('prev').addEventListener('click', () => {
+      idx = (idx - 1 + images.length) % images.length;
+      showMedia(idx);
+    });
+
+    // ===== Simple confetti burst when opening surprise
+    const confettiCanvas = document.getElementById('confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    function resizeCanvas(){confettiCanvas.width=innerWidth;confettiCanvas.height=innerHeight}
+    addEventListener('resize',resizeCanvas); resizeCanvas();
+
+    function makeBurst(){
+      const pieces = [];
+      // Increase number of hearts and spread them randomly
+      for(let i=0;i<220;i++){
+        // Random position across the whole screen
+        pieces.push({
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          vx: (Math.random()-0.5)*2,
+          vy: (Math.random()-0.5)*2,
+          r: Math.random()*18+10, // Larger hearts
+          life: Math.random()*120+80,
+          color: `hsl(${Math.random()*50+330},80%,60%)`
+        });
+      }
+      let t=0;
+      const id=setInterval(()=>{
+        ctx.clearRect(0,0,innerWidth,innerHeight);
+        for(const p of pieces){
+          p.x += p.vx; p.y += p.vy; p.life--;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(Math.PI/4);
+          ctx.fillStyle = p.color;
+          // Draw heart shape
+          ctx.beginPath();
+          ctx.moveTo(0,0);
+          ctx.bezierCurveTo(-p.r/2, -p.r/2, -p.r, p.r/3, 0, p.r);
+          ctx.bezierCurveTo(p.r, p.r/3, p.r/2, -p.r/2, 0,0);
+          ctx.fill();
+          ctx.restore();
+        }
+        t++;
+        // Show hearts longer
+        if(t>180){clearInterval(id);ctx.clearRect(0,0,innerWidth,innerHeight)}
+      },18);
+    }
+
+    document.getElementById('open-heart').addEventListener('click',()=>{makeBurst(); document.body.animate([{filter:'brightness(1)'},{filter:'brightness(1.06)'}],{duration:420,iterations:2});});
+
+    // ===== Floating hearts background
+    const sky = document.querySelector('.sky');
+    for(let i=0;i<28;i++){
+      const h = document.createElement('div'); h.className='heart';
+      const left = Math.random()*100; const size = Math.random()*18+8;
+      h.style.left = left+'%'; h.style.bottom = (-Math.random()*30)+'px'; h.style.width = size+'px'; h.style.height = size+'px';
+      h.style.opacity = 0.35 + Math.random()*0.6;
+      h.style.animation = `floaty ${12 + Math.random()*18}s linear ${-Math.random()*10}s infinite`;
+      sky.appendChild(h);
+    }
+
+    // ===== Music controls
+    const bgm = document.getElementById('bgm');
+    const musicBtn = document.getElementById('musicBtn');
+    musicBtn.addEventListener('click', ()=>{
+      if(!bgm.src){alert('To add music: put a file named music.mp3 in the same folder as this HTML file (or edit the audio src in the code).');return}
+      if(bgm.paused){bgm.play(); musicBtn.textContent='Pause Music'} else {bgm.pause(); musicBtn.textContent='Play Music'}
+    });
+
+    // Automatically play music after page loads (user gesture fallback)
+    window.addEventListener('DOMContentLoaded', () => {
+      // Try to play immediately
+      bgm.play().then(() => {
+        musicBtn.textContent = 'Pause Music';
+      }).catch(() => {
+        // If blocked, wait for first user interaction
+        const startMusic = () => {
+          bgm.play();
+          musicBtn.textContent = 'Pause Music';
+          window.removeEventListener('click', startMusic);
+          window.removeEventListener('keydown', startMusic);
+        };
+        window.addEventListener('click', startMusic);
+        window.addEventListener('keydown', startMusic);
+      });
+    });
+
+    // ===== Save / Print (basic)
+    // document.getElementById('download-pdf').addEventListener('click', ()=>{
+    //   alert('To save this page as PDF: use your browser\'s Print -> Save as PDF. For a nicer result: set background graphics to print in settings.');
+    // });
+
+    // Accessibility: focus outline
+    document.addEventListener('keydown',(e)=>{if(e.key==='Tab')document.body.style.outline='none'});
+  </script>
+</body>
+</html>
